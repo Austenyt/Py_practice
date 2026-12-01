@@ -431,15 +431,40 @@ from platform import python_revision
 # s = 'aaabbcaaaa'
 # print(longest_run(s))
 
-def generate_pascal_triangle(num_rows):
-    if num_rows == 0:
-        return []
-    else:
-        result = [[1]]
-        for _ in range(num_rows - 1):
-            prev = result[-1]
-            result.append([1] + [prev[i] + prev[i + 1] for i in range(len(prev) - 1)] + [1])
-        return result
+# def generate_pascal_triangle(num_rows):
+#     if num_rows == 0:
+#         return []
+#     else:
+#         result = [[1]]
+#         for _ in range(num_rows - 1):
+#             prev = result[-1]
+#             result.append([1] + [prev[i] + prev[i + 1] for i in range(len(prev) - 1)] + [1])
+#         return result
+#
+# num_rows = 1000
+# print(generate_pascal_triangle(num_rows))
 
-num_rows = 1000
-print(generate_pascal_triangle(num_rows))
+
+def roman_to_int(s):
+    dic = {
+        'I': 1,
+        'V': 5,
+        'X': 10,
+        'L': 50,
+        'C': 100,
+        'D': 500,
+        'M': 1000
+    }
+    prev = 0
+    result = 0
+    for i in reversed(s):
+        a = dic[i]
+        if a >= prev:
+            result += a
+        else:
+            result -= a
+        prev = a
+    return result
+
+s = 'MMXXIII'
+print(roman_to_int(s))
